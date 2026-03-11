@@ -68,7 +68,7 @@ foreach ($simulados as $s) {
           <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
             <div>
               <h4 class="fw-bold mb-1">Simulados</h4>
-              <div class="text-secondary">Organize por grupos, acompanhe pendentes e conclua no caderno.</div>
+              <div class="text-secondary">Organize por grupos, acompanhe pendentes e conclua na Análise.</div>
             </div>
             <button class="btn btn-outline-primary rounded-pill" data-bs-toggle="modal" data-bs-target="#modalCreateSimulado">
               <span class="material-icons align-middle fs-6 me-1">add</span>
@@ -77,24 +77,28 @@ foreach ($simulados as $s) {
           </div>
 
           <div class="row g-3 mt-2">
+
             <div class="col-12 col-md-4">
               <div class="kpi">
-                <div class="kpi-label">Total de simulados</div>
-                <div class="kpi-value"><?= e((string)$stats['total_simulados']) ?></div>
+                <div class="kpi-label">Simulados feitos</div>
+                <div class="kpi-value"><?= e((string)$stats['simulados']) ?></div>
               </div>
             </div>
+
             <div class="col-12 col-md-4">
               <div class="kpi">
-                <div class="kpi-label">Concluídos</div>
-                <div class="kpi-value"><?= e((string)$stats['concluidos']) ?></div>
+                <div class="kpi-label">Questões feitas</div>
+                <div class="kpi-value"><?= e((string)$stats['questoes']) ?></div>
               </div>
             </div>
+
             <div class="col-12 col-md-4">
               <div class="kpi">
-                <div class="kpi-label">Pendentes</div>
-                <div class="kpi-value"><?= e((string)$stats['pendentes']) ?></div>
+                <div class="kpi-label">Acertos conscientes</div>
+                <div class="kpi-value"><?= e((string)$stats['acertos_conscientes']) ?></div>
               </div>
             </div>
+
           </div>
 
           <div class="mt-4">
@@ -133,7 +137,7 @@ foreach ($simulados as $s) {
                           <div class="d-flex align-items-center gap-2">
                             <a class="btn btn-sm btn-outline-primary rounded-pill" href="<?= e(url('caderno',['id'=>(int)$s['id']])) ?>">
                               <span class="material-icons align-middle">menu_book</span>
-                              Caderno
+                              Análise
                             </a>
                             <form method="post" class="m-0" onsubmit="return confirm('Excluir este simulado?');">
                               <input type="hidden" name="action" value="delete_simulado">

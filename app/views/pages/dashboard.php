@@ -38,19 +38,23 @@ $qtSim = array_map(fn($r) => (int)$r['simulados'], $evo);
               </div>
             </div>
 
-            <div class="d-flex flex-wrap gap-2">
+            <div class="d-flex flex-wrap gap-2 justify-center">
+
               <div class="stat-pill">
-                <div class="label">Média geral</div>
-                <div class="value"><?= e((string)$stats['media_geral']) ?>%</div>
+                <div class="label">Total de questões feitas</div>
+                <div class="value"><?= e((string)$stats['questoes']) ?></div>
               </div>
+
               <div class="stat-pill">
                 <div class="label">Simulados feitos</div>
-                <div class="value"><?= e((string)$stats['total_simulados']) ?></div>
+                <div class="value"><?= e((string)$stats['simulados']) ?></div>
               </div>
+
               <div class="stat-pill">
-                <div class="label">Questões certas</div>
+                <div class="label">Acertos conscientes</div>
                 <div class="value"><?= e((string)$stats['acertos_conscientes']) ?></div>
               </div>
+
             </div>
           </div>
 
@@ -157,24 +161,25 @@ $qtSim = array_map(fn($r) => (int)$r['simulados'], $evo);
                     <div class="col-12 col-lg-4">
                       <div class="p-3 bg-white rounded-4">
                         <div class="row gap-8">
-                          <div class="col-12">
-                            <div class="stat-pill">
-                              <div class="dp-metric-label">Total de acertos</div>
-                              <div class="dp-metric-value" id="boxTotalAcertos">0</div>
-                            </div>
-                          </div>
 
                           <div class="col-12">
                             <div class="stat-pill">
                               <div class="dp-metric-label">Simulados feitos</div>
-                              <div class="dp-metric-value" id="boxSimuladosFeitos">0</div>
+                              <div class="dp-metric-value"><?= e((string)$stats['simulados']) ?></div>
                             </div>
                           </div>
 
                           <div class="col-12">
                             <div class="stat-pill">
-                              <div class="dp-metric-label">Acerto recente (últimos 5)</div>
-                              <div class="dp-metric-value" id="boxAcertoRecente">0%</div>
+                              <div class="dp-metric-label">Questões feitas</div>
+                              <div class="dp-metric-value"><?= e((string)$stats['questoes']) ?></div>
+                            </div>
+                          </div>
+
+                          <div class="col-12">
+                            <div class="stat-pill">
+                              <div class="dp-metric-label">Questões certas</div>
+                              <div class="dp-metric-value"><?= e((string)$stats['acertos_conscientes']) ?></div>
                             </div>
                           </div>
 
@@ -184,6 +189,7 @@ $qtSim = array_map(fn($r) => (int)$r['simulados'], $evo);
                               <div class="dp-metric-value" id="boxTendencia">Neutra</div>
                             </div>
                           </div>
+
                         </div>
                       </div>
                     </div>

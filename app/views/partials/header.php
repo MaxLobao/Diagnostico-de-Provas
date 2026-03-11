@@ -1,6 +1,6 @@
 <?php
 $f = flash_get();
-$title = $title ?? env('APP_NAME', 'Diagnóstico de Provas 7.1');
+$title = $title ?? env('APP_NAME', 'Diagnóstico de Provas');
 ?><!doctype html>
 <html lang="pt-br">
 <head>

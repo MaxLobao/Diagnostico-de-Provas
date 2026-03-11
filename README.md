@@ -1,4 +1,4 @@
-# Diagnóstico de Provas 7.1 (Protótipo em PHP)
+# Diagnóstico de Provas (Protótipo em PHP)
 
 Protótipo responsivo (Bootstrap 5 + Google Material Icons) de um sistema de simulados que gera dicas e priorizações com base na análise dos simulados.
 

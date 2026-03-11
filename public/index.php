@@ -27,13 +27,21 @@ if ($page === 'auth') {
     }
 
     if ($action === 'register') {
-      $res = auth_register(
-        trim($_POST['name'] ?? ''),
-        trim($_POST['email'] ?? ''),
-        (string)($_POST['password'] ?? '')
-      );
-      flash_set($res['ok'] ? 'success' : 'warning', $res['msg']);
-      redirect(url('auth', ['tab'=>'login']));
+      $name  = trim($_POST['name'] ?? '');
+      $email = trim($_POST['email'] ?? '');
+      $pass  = (string)($_POST['password'] ?? '');
+
+      $res = auth_register($name, $email, $pass);
+
+      if (!empty($res['ok'])) {
+        auth_attempt($email, $pass);
+
+        flash_set('success', 'Conta criada! Agora escolha a forma de pagamento.');
+        redirect(url('pagamento'));
+      } else {
+        flash_set('warning', $res['msg'] ?? 'Não foi possível criar a conta.');
+        redirect(url('auth', ['tab' => 'register']));
+      }
     }
   }
 
@@ -54,18 +62,33 @@ switch ($page) {
   case 'dashboard':
     require __DIR__ . '/../app/views/pages/dashboard.php';
     break;
+
   case 'diagnostico':
+    // Diagnóstico geral
     require __DIR__ . '/../app/views/pages/diagnostico.php';
     break;
+
+  case 'diagnostico_individual':
+    // ✅ NOVO: diagnóstico de um simulado específico
+    require __DIR__ . '/../app/views/pages/diagnostico_individual.php';
+    break;
+
   case 'simulados':
     require __DIR__ . '/../app/views/pages/simulados.php';
     break;
+
   case 'caderno':
     require __DIR__ . '/../app/views/pages/caderno.php';
     break;
+
   case 'perfil':
     require __DIR__ . '/../app/views/pages/perfil.php';
     break;
+
+  case 'pagamento':
+    require __DIR__ . '/../app/views/pages/pagamento.php';
+    break;
+
   default:
     flash_set('warning', 'Página não encontrada.');
     redirect(url('dashboard'));

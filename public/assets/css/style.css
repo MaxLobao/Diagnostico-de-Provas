@@ -596,3 +596,46 @@
     padding-right: 16px;
   }
 }
+
+
+/* Wrapper do card: reserva altura fixa (não cresce com o collapse) */
+.q-card-wrap{
+  position: relative;
+  /* altura do card fechado: ajuste conforme seu layout */
+  min-height: 145px;
+}
+
+/* O card vira "ancora" para o overlay */
+.q-card{
+  position: relative;
+}
+
+/* Collapse flutuante: não empurra layout */
+.q-collapse-float{
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 50;
+  /* sombra para ficar com cara de overlay */
+  box-shadow: 0 16px 40px rgba(0,0,0,.12);
+}
+
+/* Garantir que o conteúdo do accordion não corte o overlay */
+.accordion-body{
+  overflow: visible !important;
+}
+.accordion-collapse{
+  overflow: visible !important;
+}
+
+/* Quando abrir, o card fica acima dos vizinhos (pra não ser “cortado”) */
+.q-card-wrap:has(.q-collapse.show){
+  z-index: 60;
+}
+
+/* Fallback pra browsers sem :has() (opcional):
+   você pode adicionar via JS uma classe "q-open" no card ao abrir */
+.q-card.q-open{
+  z-index: 60;
+}
